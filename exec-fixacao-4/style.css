@@ -1,0 +1,16 @@
+body {
+
+    margin: 0;
+    padding: 0;
+    background-color: cadetblue;
+    color: beige;
+
+}
+
+form {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
