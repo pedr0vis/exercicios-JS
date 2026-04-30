@@ -1,0 +1,19 @@
+body {
+
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    color: white;
+
+}
+
+form {
+
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    width: 30%;
+    margin: 20px;
+    padding: 10px;
+
+}

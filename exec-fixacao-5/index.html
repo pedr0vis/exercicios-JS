@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang='pt-br'>
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Exec 5</title>
+    <link rel='stylesheet' href='style.css'>
+</head>
+
+<body>
+
+    <form>
+
+        <h3>Manipulador de objetos</h3>
+
+        <label>Nome:</label>
+        <input type="text" id="nome">
+
+        <label>Cargo:</label>
+        <input type="text" id="car">
+
+        <label>Tecnologias:</label>
+        <input type="text" id="tec">
+
+        <button type="button" onclick="receber()">Adicionar objeto</button>
+
+    </form>
+
+    <p id="erro"></p>
+    <ol id="listarObjeto"></ol>
+
+    <script>
+        const Desenvolvedor = [];
+
+        const receber = () => {
+
+            const nome = document.getElementById('nome').value;
+            const car = document.getElementById('car').value;
+            const tec = document.getElementById('tec').value;
+
+            const erro = document.getElementById('erro');
+
+            const duplicado = Desenvolvedor.some(dev => dev.tec === tec);
+
+            if (duplicado) {
+
+                erro.textContent = `Erro: A tecnologia "${tec}" já foi adicionada!`;
+                return;
+
+            }
+
+            erro.textContent = '';
+
+            if(!tec) {
+
+                alert("O campo tecnologia não está preenchido, adicione uma tecnologia!");
+                return;
+
+            }
+
+            const desenvolvedor = { nome, car, tec };
+
+            Desenvolvedor.push(desenvolvedor);
+
+            const li = document.createElement('li');
+            li.textContent = `Nome: ${nome} | Cargo: ${car} | Tecnologia: ${tec}`;
+
+            document.getElementById('listarObjeto').appendChild(li);
+
+            document.getElementById('nome').value = '';
+            document.getElementById('car').value = '';
+            document.getElementById('tec').value = '';
+
+        }
+
+    </script>
+
+</body>
+
+</html>
