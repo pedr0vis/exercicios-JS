@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Sistema de Checkout</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='main.css'>
+</head>
+
+<body>
+
+    <script>
+        // função
+        function pagamento(value, age) {
+    
+            var result;
+
+            if(age >= 60) {
+
+                result = value - (value*0.15);
+
+                alert("Valor com o desconto de 15%: " + result);
+
+            } else {
+
+                result = value - (value*0.05);
+
+                alert("Valor com o desconto de 5% à vista: " + result);
+
+            }
+    
+        }
+        var valor = parseInt(prompt("Informe o valor: "));
+        var idade = parseInt(prompt("Informe a idade: "));
+
+        pagamento(valor, idade);
+        
+    </script>
+
+    <h2>Obrigado por visitar o site!</h2>
+
+</body>
+</html>
